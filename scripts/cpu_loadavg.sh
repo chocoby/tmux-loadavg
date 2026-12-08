@@ -2,12 +2,19 @@
 
 case "$(uname -s)" in
   Linux)
-    cat /proc/loadavg|cut -d' ' -f1
+    if values="$(cat /proc/loadavg)"; then
+      read -r loadavg _ <<< "$values"
+    fi
     ;;
   Darwin)
-    sysctl vm.loadavg|cut -d' ' -f3
-    ;;
-  *)
-    echo "N/A"
+    if values="$(sysctl -n vm.loadavg)"; then
+      read -r _ loadavg _ <<< "$values"
+    fi
     ;;
 esac
+
+if [[ ${loadavg:-} =~ ^[0-9]+[.][0-9]+$ ]]; then
+  printf '%s\n' "$loadavg"
+else
+  printf '%s\n' 'N/A'
+fi
