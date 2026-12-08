@@ -1,14 +1,16 @@
 # tmux-loadavg
 
-Tmux plugin to monitor load average.
+Tmux plugin that displays the system's one-minute load average on Linux and macOS.
 
 ## Usage
 
-Add one of the following format string to `status-right` tmux option.
+Add `#{cpu_loadavg}` to the tmux `status-right` option before loading the plugin.
 
 ```
-set -g status-right "LA: #{cpu_loadavg}"
+set -g status-right "[#{cpu_loadavg}]"
 ```
+
+The plugin displays `N/A` if the load average is unavailable or the OS is unsupported.
 
 ### Installation with [Tmux Plugin Manager](https://github.com/tmux-plugins/tpm) (recommended)
 
@@ -36,10 +38,14 @@ Reload TMUX environment (type this in terminal)
 
 If format strings are added to `status-right`, they should now be visible.
 
+## Tests
+
+With Bash and tmux installed, run `bash tests/loadavg.sh` on Linux or macOS.
+
 ## Special Credit
 
-This plugin is roughly based on the various plugins in [https://github.com/tmux-plugins]("tmux-plugins").
+This plugin is roughly based on the various plugins in [tmux-plugins](https://github.com/tmux-plugins).
 
 ### License
 
-[MIT](LICENSE)
+[MIT](MIT-LICENSE)
